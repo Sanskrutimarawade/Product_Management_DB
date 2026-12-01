@@ -43,6 +43,26 @@ namespace ProductManagement.Api.Controllers
             return Ok(product);
         }
 
+        [HttpPut]
+        public async Task<IActionResult> UpdateProduct(int id,Product updatedProduct)
+        {
+            var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            product.Name = updatedProduct.Name;
+            product.Price = updatedProduct.Price;
+            product.Quantity = updatedProduct.Quantity;
+
+            await _context.SaveChangesAsync();
+            return Ok(product);
+  
+        }
+        
+
     }
 
 
