@@ -61,7 +61,19 @@ namespace ProductManagement.Api.Controllers
             return Ok(product);
   
         }
-        
+        [HttpDelete]
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            var product = _context.Products.FirstOrDefault(p => p.Id == id);
+
+            if(product == null)
+            {
+                return NotFound();
+            }
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+            return Ok("Product deleted successfully");
+        }
 
     }
 
