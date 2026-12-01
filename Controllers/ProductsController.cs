@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProductManagement.Api.Data;
+using ProductManagement.Api.Models;
 
 namespace ProductManagement.Api.Controllers
 {
@@ -30,6 +31,15 @@ namespace ProductManagement.Api.Controllers
             {
                 return NotFound();
             }
+            return Ok(product);
+        }
+
+        [HttpPost]
+
+        public async Task<IActionResult> AddProduct(Product product)
+        {
+            _context.Products.Add(product);
+            await _context.SaveChangesAsync();
             return Ok(product);
         }
 
